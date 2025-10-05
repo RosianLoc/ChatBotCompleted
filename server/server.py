@@ -4,10 +4,10 @@ from api_chatbot import ask_bot
 HOST = "0.0.0.0"
 PORT = 5001
 
-server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM) # IPV4 and TCP Protocol
+server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1) # Take port
 server_socket.bind((HOST, PORT))
-server_socket.listen()
+server_socket.listen()  # Start socket
 
 print(f"Socket run at: {HOST}:{PORT}")
 
@@ -16,7 +16,7 @@ while True:
     print(f"Connected from: {addr}")
 
     while True: 
-        data = conn.recv(4096).decode()
+        data = conn.recv(4096).decode() #Recieve data 4096 bytes
         if not data:
             break
 

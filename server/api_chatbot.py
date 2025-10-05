@@ -7,7 +7,7 @@ client = OpenAI(
 def ask_bot(question: str) -> str:
     try:
         completion = client.chat.completions.create(
-            model="gpt-4o-mini",   # chú ý đúng tên model
+            model="gpt-4o-mini", 
             messages=[
                 {"role": "system", "content": "Please answer briefly"},
                 {"role": "user", "content": question},
@@ -15,14 +15,13 @@ def ask_bot(question: str) -> str:
             temperature = 0.7,
             max_tokens = 50
         )
-        print(completion)  # In toàn bộ response để debug
+        print(completion)  
         answer = completion.choices[0].message.content
     except Exception as e:
-        print("Error:", e)   # In lỗi chi tiết
+        print("Error:", e)   
         answer = "Sorry, I am stupid"
 
     return answer
 
 
-# Test
-print("Bot:", ask_bot("Hello, who are you?"))
+# print("Bot:", ask_bot("Hello, who are you?"))

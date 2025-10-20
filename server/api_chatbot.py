@@ -2,7 +2,7 @@ from openai import OpenAI
 
 # ====== CẤU HÌNH OPENAI CLIENT ======
 client = OpenAI(
-    api_key="REMOVEDproj-jhaxlTsrC38K12ujVUt-ecS-zDEQSbKvln7XALXLWF7iKF-62fRkfWc6dXkwxO8MkfSKo2jl8wT3BlbkFJ0bpua4_OFfoHPnfASj8KwBphwQ6n5nVwvHdb_NtoowE2A7fZlwB3xNTYloyMio_kX1kkVDE1QA"
+    api_key=""
 )
 
 # ====== HÀM HỎI BOT ======

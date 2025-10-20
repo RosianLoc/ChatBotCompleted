@@ -1,4 +1,4 @@
-const socket = new WebSocket("ws://127.0.0.1:5002");
+const socket = new WebSocket("ws://192.168.1.5:5002");
 
 const $ = document.querySelector.bind(document)
 const msgInput = $('.box_input')

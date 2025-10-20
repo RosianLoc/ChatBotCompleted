@@ -1,6 +1,6 @@
 import socket, json
 
-HOST = "127.0.0.1"
+HOST = "192.168.1.5"
 PORT = 5001
 
 def client_req():

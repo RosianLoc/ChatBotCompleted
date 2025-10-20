@@ -3,33 +3,40 @@ import socket
 import asyncio
 import json
 
-HOST = "127.0.0.1"
+HOST = "0.0.0.0"
 PORT = 5001
 WS_PORT = 5002
 
-async def handle_websocket (websocket):
+async def handle_websocket(websocket):
     print("Websocket Connected")
 
-    # Connect TCP server
-    client = socket.socket(socket.AF_INET, socket.SOCK_STREAM) # IPV4 and TCP Protocol
-    client.connect((HOST, PORT))
+    # Kết nối TCP một lần
+    client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    client.connect(("192.168.1.5", PORT))
+    client.settimeout(5)  # tránh treo recv mãi mãi
 
     try:
         while True:
-            # Send req
             msg = await websocket.recv()
             req = {"type": "chat", "question": msg}
-            client.send(json.dumps(req).encode())
+            client.sendall(json.dumps(req).encode())
 
-            # Receive resp
+            # Nhận phản hồi từ TCP
             data = client.recv(4096).decode()
+            if not data:
+                await websocket.send("⚠️ TCP server closed connection.")
+                break
+
             resp = json.loads(data)
             await websocket.send(resp.get("answer", "ERROR"))
-    
+
     except websockets.exceptions.ConnectionClosed:
-        print("Web client Disconnected")
+        print("Web client disconnected")
+    except Exception as e:
+        print("Error:", e)
     finally:
         client.close()
+
 
 async def main ():
     async with websockets.serve(handle_websocket, "0.0.0.0", WS_PORT):
